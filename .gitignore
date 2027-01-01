@@ -10,3 +10,8 @@ env/
 # File cache Python
 __pycache__/
 *.pyc
+
+# File build PyInstaller
+build/
+dist/
+*.spec

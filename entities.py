@@ -1,10 +1,11 @@
 import pygame
 import random
 from settings import *
+from assets import rock_sound, power_sound
 
 #Player
-y_player1 = 250
-y_player2 = 500
+y_player1 = player1_start_y
+y_player2 = player2_start_y
 speed1 = speed2 = start_speed
 heart1 = heart2 = start_heart
 lose1 = lose2 = False
@@ -21,12 +22,24 @@ power2_y = random.randint(lane2_min_y, lane2_max_y)
 count1 = count2 = 0
 
 #State
-state = state_playing
+state = state_menu
+
+#Menu
+play_rect = pygame.Rect(*play_btn_pos, *play_btn_size)
+
+#Pháo hoa
+xp = [random.randint(0, phao_max_x) for _ in range(phao_count)]
+yp = [random.randint(-window_height, 0) for _ in range(phao_count)]
+phao_speed = [random.randint(phao_min_speed, phao_max_speed) for _ in range(phao_count)]
 
 #Bar
-count = 0
 x_yellow_ball = x_green_ball = bar_x
 win1 = win2 = False
+
+#Background, Phao & Sóng
+bg_x = 0
+phao_x = 0
+wave1_x = wave2_x = 0
 
 def reset_rock(num):
     global rock1_x, rock1_y, rock2_x, rock2_y
@@ -113,20 +126,26 @@ def lose_heart(num):
 
 def update_collide():
     global speed1, speed2
-    #Đâm đá -> giảm tốc (không nhỏ hơn min_speed) và mất 1 tim
+    #Đâm đá -> giảm tốc (không nhỏ hơn min_speed), mất 1 tim và phát tiếng va chạm
     if collide_check(1):
+        rock_sound.play()
         speed1 = max(min_speed, speed1 - rock_penalty)
-        lose_heart(1)
+        if heart_on:
+            lose_heart(1)
         reset_rock(1)
     if collide_check(2):
+        rock_sound.play()
         speed2 = max(min_speed, speed2 - rock_penalty)
-        lose_heart(2)
+        if heart_on:
+            lose_heart(2)
         reset_rock(2)
-    #Ăn năng lượng -> tăng tốc 1 lần rồi ẩn năng lượng đi
+    #Ăn năng lượng -> tăng tốc 1 lần, ẩn năng lượng đi và phát tiếng năng lượng
     if collide_check(3):
+        power_sound.play()
         speed1 += power_bonus
         hide_power(1)
     if collide_check(4):
+        power_sound.play()
         speed2 += power_bonus
         hide_power(2)
 
@@ -167,3 +186,37 @@ def update_progress():
         win2 = True
     if win1 or win2:
         state = state_end
+
+def update_menu():
+    #Kiểm tra nhấn chuột trái lên nút Chơi ngay để bắt đầu game
+    global state
+    mouse_pos = pygame.mouse.get_pos()
+    mouse = pygame.mouse.get_pressed()
+    if mouse[0]:
+        if play_rect.collidepoint(mouse_pos):
+            state = state_playing
+
+def update_phao():
+    #Pháo rơi từ trên xuống khi kết thúc, chạm đáy thì quay lại từ đầu
+    for i in range(phao_count):
+        yp[i] += phao_speed[i]
+        if yp[i] > window_height:
+            yp[i] = 0
+            xp[i] = random.randint(0, phao_max_x)
+
+def update_background():
+    #Background, Phao & Sóng trôi, chỉ được gọi khi đang chơi
+    global bg_x, phao_x, wave1_x, wave2_x
+    bg_x -= 1
+    if bg_x < -loop_width:
+        bg_x = 0
+    phao_x -= 1
+    if phao_x < -loop_width:
+        phao_x = 0
+    wave1_x -= speed1
+    wave2_x -= speed2
+    #Mỗi làn tự reset riêng để không bị lệch nhịp
+    if wave1_x < -loop_width:
+        wave1_x = 0
+    if wave2_x < -loop_width:
+        wave2_x = 0

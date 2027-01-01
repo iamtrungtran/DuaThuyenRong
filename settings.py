@@ -13,6 +13,8 @@ power_size = (40, 40)
 
 #Giới hạn di chuyển của thuyền
 player_step = 5
+player1_start_y = 250
+player2_start_y = 500
 player1_min_y = 130
 player1_max_y = 345
 player2_min_y = 395
@@ -31,6 +33,7 @@ rock_penalty = 1
 power_bonus = 3
 
 #Tim
+heart_on = False        # Tạm tắt tim để test về đích, đổi thành True để bật lại
 start_heart = 3
 heart_size = (24, 22)   # Kích thước 1 tim
 heart_gap = 4           # Khoảng cách giữa các tim
@@ -50,8 +53,25 @@ power_hide_x = -100     # Vị trí ẩn sau khi thuyền ăn được năng lư
 power_respawn = 360     # Số frame chờ trước khi xuất hiện lại (6 giây ở 60 FPS)
 
 #Trạng thái game
+state_menu = 0          # Màn hình bắt đầu
 state_playing = 1       # Đang chơi
 state_end = 2           # Kết thúc (hết tim hoặc về đích)
+
+#Màn hình bắt đầu
+play_btn_pos = (340, 380)
+play_btn_size = (230, 100)
+
+#Pháo hoa lúc thắng
+phao_count = 14         # Số lượng pháo rơi cùng lúc
+phao_min_speed = 3
+phao_max_speed = 6
+phao_max_x = window_width - 40
+
+#Thông báo kết thúc & Âm thanh
+winner_font_size = 80
+winner_pos = (200, 250)
+draw_color = (255, 255, 255)
+music_volume = 0.3
 
 #Thanh tiến độ
 bar_x = 250
