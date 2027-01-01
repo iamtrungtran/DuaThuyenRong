@@ -34,7 +34,11 @@ python main.py
 
 ```
 DuaThuyenRong/
-├── main.py          # Code game chính
+├── main.py          # Khởi động game, vòng lặp chính, giới hạn FPS
+├── game.py          # Vẽ nền, phao, sóng, đá, năng lượng, thuyền
+├── entities.py      # Trạng thái thuyền/đá/năng lượng, di chuyển, va chạm
+├── assets.py        # Tạo cửa sổ & load hình ảnh
+├── settings.py      # Các hằng số cấu hình (kích thước, tốc độ, giới hạn...)
 └── Data/            # Tài nguyên (hình ảnh, âm thanh, nhạc nền, cài đặt ngôn ngữ)
 ```
 
